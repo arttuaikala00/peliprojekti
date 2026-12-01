@@ -64,6 +64,34 @@ export function vuoroMekaniikat() {
         pelinakyma.tulostaKasi();
         pelinakyma.tulostaPakka(!pelaaja);
         pelinakyma.tulostaPankki(pelaaja);
-        pelinakyma.vuoroNakyma(!pelaaja);
+
+        /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
+        if (omaPankki.length === 5) {
+            nostaNappi.disabled = true;
+            jaaNappi.disabled = true;
+            
+            let voittaja;
+
+            if (pelaaja) {
+                voittaja = "Pelaaja 1";
+            } else {
+                voittaja = "Pelaaja 2";
+            }
+            
+            let dialog = document.createElement("dialog");
+            
+            dialog.innerHTML = `
+            <p>Peli päättyi!</p>
+            <p>${voittaja} voitti!</p>
+            <button>Uusi peli</button>
+            <button>Aloitusnäkymä</button>
+            `;
+
+            document.body.appendChild(dialog);
+            dialog.showModal();
+
+        } else {
+            pelinakyma.vuoroNakyma(!pelaaja);
+        }
     })
 }
