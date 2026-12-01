@@ -1,29 +1,20 @@
 :root {
     --paavari: #00008b;
 
-    --teksti-vari: #ffffff;
+    --otsikko-vari: #ffffff;
 
     --nappi-vari1: #ffd700;
-    --nappi-hover: #b79b00;
 
     --kulta: #ffd700;
     --hiili: #101010;
     --sora: #808080;
     --hiekka: #964B00;
-
-    --otsikko-fontti: Rye, sans-serif;
-    --teksti-fontti: Arvo, sans-serif;
-    --teksti-hover-vari: #dcdcdc;
-
-    --kortti-koko: 50px;
 }
 
 * {
     margin: 0;
     padding: 0;
     border: 0;
-    color: var(--teksti-vari);
-    font-family: var(--teksti-fontti);
 }
 
 body {
@@ -31,18 +22,9 @@ body {
 }
 
 div {
+    min-width: 10px;
+    min-height: 10px;
     border: 1px solid black;
-}
-
-button {
-    background-color: var(--nappi-vari1);
-    box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.5);
-}
-
-button:hover {
-    background-color: var(--nappi-hover);
-    box-shadow: none;
-    color: var(--teksti-hover-vari);
 }
 
 #nakyma {
@@ -55,29 +37,32 @@ button:hover {
     display: flex;
     width: 100%;
     gap: 2.5%;
-    padding: 2%;
 }
 
 .pelaaja-puoli {
     display: flex;
-    flex-direction: column;
-    max-width: 100%;
-    width: 100%;
-    gap: 7.5%;
+    flex: 1;
 }
 
 .pakka {
     display: flex;
-    flex-wrap: wrap;
-    height: auto;
-    gap: 2.5%;
+    gap: .05%;
+}
+
+.kasi {
+    display: flex;
+    gap: .05%;
+}
+
+.pankki {
+    display: flex;
+    gap: .05%;
 }
 
 .kortti {
     border: 1px solid black;
-    width: var(--kortti-koko);
-    height: var(--kortti-koko);
-    border-radius: 10px;
+    height: 60px;
+    width: 60px;
 }
 
 .kulta-kortti {
@@ -96,83 +81,67 @@ button:hover {
     background-color: var(--hiekka);
 }
 
-.toiminnot {
-    display: flex;
-    flex-direction: column;
-    gap: 7.5%;
-    flex: 1;
-}
-
-.toiminnot-otsikko {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-}
-
-.kasi {
-    display: flex;
-    gap: 1.5%;
-    min-height: var(--kortti-koko);
-}
-
-.pankki {
-    display: flex;
-    gap: 1.5%;
-    min-height: var(--kortti-koko);
-}
-
-.napit {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    height: 100%;
-}
-
-.napit button {
-    padding: 30px;
-    border-radius: 20px;
-    font-size: 32px;
-}
-
 #aloitusnakyma {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 140px;
+    padding: 140px 20px 40px;
     box-sizing: border-box;
+    text-align: center;
 }
 
 #aloitusnakyma h1 {
-    color: var(--teksti-vari);
-    font-family: var(--otsikko-fontti);
+    color: var(--otsikko-vari);
+    font-family: Rye, sans-serif;
     font-weight: bold;
-    font-size: 72px;
-    font-weight: normal;
+    font-size: clamp(36px, 6vw, 72px);
     margin: 0;
     text-align: center;
 }
 
 #aloitusnakyma p {
-    color: var(--teksti-vari);
-    font-family: var(--teksti-fontti);
+    color: var(--otsikko-vari);
+    font-family: Arvo, sans-serif;
     font-weight: bold;
-    font-size: 20px;
+    font-size: clamp(16px, 2.5vw, 20px);
     margin-top: 0;
     text-align: center;
 }
 
 #aloita-nappi {
-    width: 540px;
-    height: 200px;
+    width: min(540px, 90%);
+    min-height: 160px;
     margin-top: 65px;
+    padding: 30px;
+
     background-color: var(--nappi-vari1);
     border-radius: 15px;
-    font-size: 20px;
-    font-family: var(--teksti-fontti);
+
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-family: Arvo, sans-serif;
     color: var(--paavari);
     text-align: center;
-    padding: 62px;
     cursor: pointer;
+}
+
+@media (max-width: 400px) {
+    #aloitusnakyma {
+        padding: 80px 15px 30px;
+    }
+    #aloitusnakyma h1 {
+        font-size: 38px;
+    }
+    #aloitusnakyma p {
+        font-size: 16px;
+        max-width: 320px;
+    }
+    #aloita-nappi {
+        width: 100%;
+        min-height: 100px;
+        margin-top: 35px;
+        padding: 20px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
 }
