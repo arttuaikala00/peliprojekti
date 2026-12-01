@@ -68,7 +68,7 @@ export function vuoroNakyma(pelaaja) {
 
     var pelaajaVuoro = pelaaja ? "1" : "2";
     const toisenVuoro = `
-        <h4>Pelaaja ${pelaajaVuoro} vuoro.</h4>
+        <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro.</h4></div>
     `;
 
     pelaaja1Toiminnot.innerHTML = pelaaja ? omaVuoro : toisenVuoro;
