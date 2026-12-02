@@ -111,3 +111,26 @@ export function tulostaKasi() {
         }
     });
 }
+
+export function lopetusNakyma(voittaja) {
+    let lopetusDialogi = document.createElement("dialog");
+    lopetusDialogi.id = "lopetus-dialogi";
+            
+        lopetusDialogi.innerHTML = `
+            <p>Peli päättyi!</p>
+
+            <p>${voittaja} voitti!</p>
+
+            <button id="uusi-peli-nappi">
+                Uusi peli
+            </button>
+
+            <button id="aloitusnakyma-nappi">
+                Aloitusnäkymä
+            </button>
+        `;
+
+        document.body.appendChild(lopetusDialogi);
+        lopetusDialogi.showModal();
+        pelimekaniikat.lopetusMekaniikat();
+}

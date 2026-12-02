@@ -145,3 +145,8 @@ div {
         border-radius: 12px;
     }
 }
+
+#lopetus-dialogi {
+    margin: auto;
+    font-size: 24px;
+}

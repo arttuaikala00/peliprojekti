@@ -1,4 +1,5 @@
 import * as pelinakyma from "./pelinakyma.js";
+import * as aloitusnakyma from "./aloitusnakyma.js";
 
 export let pelaaja1Pakka;
 export let pelaaja2Pakka;
@@ -67,31 +68,49 @@ export function vuoroMekaniikat() {
 
         /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
         if (omaPankki.length === 5) {
-            nostaNappi.disabled = true;
-            jaaNappi.disabled = true;
-            
             let voittaja;
 
             if (pelaaja) {
                 voittaja = "Pelaaja 1";
             } else {
                 voittaja = "Pelaaja 2";
-            }
-            
-            let dialog = document.createElement("dialog");
-            
-            dialog.innerHTML = `
-            <p>Peli päättyi!</p>
-            <p>${voittaja} voitti!</p>
-            <button>Uusi peli</button>
-            <button>Aloitusnäkymä</button>
-            `;
-
-            document.body.appendChild(dialog);
-            dialog.showModal();
+            } 
+            pelinakyma.lopetusNakyma(voittaja);
 
         } else {
             pelinakyma.vuoroNakyma(!pelaaja);
         }
     })
+}
+
+export function lopetusMekaniikat() {
+    const uusiPeliNappi = document.getElementById("uusi-peli-nappi");
+    const aloitusNakymaNappi = document.getElementById("aloitusnakyma-nappi");
+
+    function nollaaPeli() {
+        pelaaja1Pankki = [];
+        pelaaja2Pankki = [];
+        kasi = [];
+        document.querySelector("#lopetus-dialogi").remove();
+    }
+
+    uusiPeliNappi.addEventListener("click", () => {
+        nollaaPeli();
+
+        aloitaMekaniikat();
+        pelinakyma.aloitaNakyma();
+    });
+
+    aloitusNakymaNappi.addEventListener("click", () => {
+        nollaaPeli();
+        
+        aloitusnakyma.naytaAloitusNakyma();
+        
+        const aloitaNappi = document.getElementById("aloita-nappi");
+
+        aloitaNappi.addEventListener("click", () => {
+            aloitaMekaniikat();
+            pelinakyma.aloitaNakyma();
+        });
+    });
 }
