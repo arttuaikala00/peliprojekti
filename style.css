@@ -37,6 +37,11 @@ div {
 button {
     background-color: var(--nappi-vari1);
     box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease, 
+                box-shadow 0.2s ease,
+                color 0.2s ease, 
+                transform 0.1s ease;
 }
 
 button:hover {
@@ -45,6 +50,10 @@ button:hover {
     color: var(--teksti-hover-vari);
 }
 
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
 #nakyma {
     display: flex;
     align-items: center;
@@ -146,7 +155,7 @@ button:hover {
 }
 
 #aloitusnakyma h1 {
-    color: var(--otsikko-vari);
+    color: var(--teksti-vari);
     font-family: var(--otsikko-fontti);
     font-weight: bold;
     font-size: clamp(36px, 6vw, 72px);
@@ -175,6 +184,23 @@ button:hover {
     font-size: clamp(16px, 2.5vw, 20px);
     font-family: var(--teksti-fontti);
     color: var(--paavari);
+    text-align: center;
+    cursor: pointer;
+}
+
+#ohjeet-nappi {
+    width: min(300px, 75%);
+    min-height: 80px;
+    margin-top: 25px;
+    padding: 20px;
+
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-family: var(--teksti-fontti);
+    color: var(--teksti-vari);
     text-align: center;
     cursor: pointer;
 }
