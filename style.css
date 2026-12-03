@@ -1,20 +1,29 @@
 :root {
     --paavari: #00008b;
 
-    --otsikko-vari: #ffffff;
+    --teksti-vari: #ffffff;
 
     --nappi-vari1: #ffd700;
+    --nappi-hover: #b79b00;
 
     --kulta: #ffd700;
     --hiili: #101010;
     --sora: #808080;
     --hiekka: #964B00;
+
+    --otsikko-fontti: Rye, sans-serif;
+    --teksti-fontti: Arvo, sans-serif;
+    --teksti-hover-vari: #dcdcdc;
+
+    --kortti-koko: 50px;
 }
 
 * {
     margin: 0;
     padding: 0;
     border: 0;
+    color: var(--teksti-vari);
+    font-family: var(--teksti-fontti);
 }
 
 body {
@@ -22,11 +31,29 @@ body {
 }
 
 div {
-    min-width: 10px;
-    min-height: 10px;
     border: 1px solid black;
 }
 
+button {
+    background-color: var(--nappi-vari1);
+    box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease, 
+                box-shadow 0.2s ease,
+                color 0.2s ease, 
+                transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--nappi-hover);
+    box-shadow: none;
+    color: var(--teksti-hover-vari);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
 #nakyma {
     display: flex;
     align-items: center;
@@ -37,32 +64,29 @@ div {
     display: flex;
     width: 100%;
     gap: 2.5%;
+    padding: 2%;
 }
 
 .pelaaja-puoli {
     display: flex;
-    flex: 1;
+    flex-direction: column;
+    max-width: 100%;
+    width: 100%;
+    gap: 7.5%;
 }
 
 .pakka {
     display: flex;
-    gap: .05%;
-}
-
-.kasi {
-    display: flex;
-    gap: .05%;
-}
-
-.pankki {
-    display: flex;
+    flex-wrap: wrap;
+    height: auto;
     gap: .05%;
 }
 
 .kortti {
     border: 1px solid black;
-    height: 60px;
-    width: 60px;
+    width: var(--kortti-koko);
+    height: var(--kortti-koko);
+    border-radius: 10px;
 }
 
 .kulta-kortti {
@@ -81,6 +105,45 @@ div {
     background-color: var(--hiekka);
 }
 
+.toiminnot {
+    display: flex;
+    flex-direction: column;
+    gap: 7.5%;
+    flex: 1;
+}
+
+.toiminnot-otsikko {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.kasi {
+    display: flex;
+    gap: 1.5%;
+    min-height: var(--kortti-koko);
+}
+
+.pankki {
+    display: flex;
+    gap: 1.5%;
+    min-height: var(--kortti-koko);
+}
+
+.napit {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100%;
+}
+
+.napit button {
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 32px;
+}
+
 #aloitusnakyma {
     min-height: 100vh;
     display: flex;
@@ -92,8 +155,8 @@ div {
 }
 
 #aloitusnakyma h1 {
-    color: var(--otsikko-vari);
-    font-family: Rye, sans-serif;
+    color: var(--teksti-vari);
+    font-family: var(--otsikko-fontti);
     font-weight: bold;
     font-size: clamp(36px, 6vw, 72px);
     margin: 0;
@@ -101,8 +164,8 @@ div {
 }
 
 #aloitusnakyma p {
-    color: var(--otsikko-vari);
-    font-family: Arvo, sans-serif;
+    color: var(--teksti-vari);
+    font-family: var(--teksti-fontti);
     font-weight: bold;
     font-size: clamp(16px, 2.5vw, 20px);
     margin-top: 0;
@@ -119,8 +182,25 @@ div {
     border-radius: 15px;
 
     font-size: clamp(16px, 2.5vw, 20px);
-    font-family: Arvo, sans-serif;
+    font-family: var(--teksti-fontti);
     color: var(--paavari);
+    text-align: center;
+    cursor: pointer;
+}
+
+#ohjeet-nappi {
+    width: min(300px, 75%);
+    min-height: 80px;
+    margin-top: 25px;
+    padding: 20px;
+
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-family: var(--teksti-fontti);
+    color: var(--teksti-vari);
     text-align: center;
     cursor: pointer;
 }
