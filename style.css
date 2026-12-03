@@ -148,5 +148,41 @@ div {
 
 #lopetus-dialogi {
     margin: auto;
+    width: 22%;
+    height: 30%;
+    min-width: 200px;
+    min-height: 120px;
+    gap: 8px;
+    padding: 10px;
+
+    font-weight: bold;
+    font-family: Rye, sans-serif;
     font-size: 24px;
+
+    background-color: #ffd700;
+    border: 1px solid black;
+    border-radius: 8px;
+}
+
+#lopetus-dialogi[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#aloitusnakyma-nappi {
+    margin-top: 12px;
+}
+
+#lopetus-dialogi button {
+    background-color: #00008b;
+    color: white;
+    border-radius: 4px;
+    padding: 4px;
+    font-size: 20px;
+}
+
+#lopetus-dialogi button:hover {
+    transform: scale(1.1);
 }

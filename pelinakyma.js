@@ -121,12 +121,12 @@ export function lopetusNakyma(voittaja) {
 
             <p>${voittaja} voitti!</p>
 
-            <button id="uusi-peli-nappi">
-                Uusi peli
-            </button>
-
             <button id="aloitusnakyma-nappi">
                 Aloitusnäkymä
+            </button>
+
+            <button id="uusi-peli-nappi">
+                Uusi peli
             </button>
         `;
 
