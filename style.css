@@ -74,7 +74,7 @@ button:active {
     top: 0;
     left: 0;
     right: 0;
-    height: 44px;
+    height: 56px;
     background-color: #ffd700;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -83,16 +83,17 @@ button:active {
 
 #pelin-nimi {
     font-family: Rye, sans-serif;
-    font-size: 34px;
-    color: black;
+    font-size: 36px;
+    color: var(--paavari);
 }
 
 #takaisin-nappi {
-    width: 150px;
-    height: 30px;
-    margin-left: 10px;
-    background-color: black;
-    color: white;
+    width: 56px;
+    height: 56px;
+    color: var(--paavari);
+    font-size: 40px;
+    box-shadow: none;
+    transform: none;
 }
 
 .pelaaja-puoli {
@@ -100,10 +101,11 @@ button:active {
     flex-direction: column;
     width: 100%;
     gap: 5%;
-    min-height: 90vh;
+    min-height: 80vh;
     background-color: var(--pelaaja-puoli-vari);
     padding: 1%;
     border-radius: 10px;
+    margin-top: 40px;
 }
 
 .pakka {

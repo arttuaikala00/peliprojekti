@@ -4,15 +4,15 @@ const nakyma = document.getElementById("nakyma");
 
 export function aloitaNakyma() {
     nakyma.innerHTML = `
+        <header id="yla-palkki">
+            <button id="takaisin-nappi">
+            ⇦
+            </button>
+
+            <h1 id="pelin-nimi">Kultapeli</h1>
+        </header>
+
         <div class="peli-nakyma">
-            <header id="yla-palkki">
-                <button id="takaisin-nappi">
-                Takaisin Alkuun
-                </button>
-
-                <h1 id="pelin-nimi">Kultapeli</h1>
-            </header>
-
             <div class="pelaaja-puoli" id="pelaaja1">
                 <div class="pakka"></div>
 
