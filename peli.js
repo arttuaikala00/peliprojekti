@@ -9,7 +9,3 @@ aloitaNappi.addEventListener("click", () => {
     pelimekaniikat.aloitaMekaniikat();
     pelinakyma.aloitaNakyma();
 });
-
-/* DEBUG */
-pelimekaniikat.aloitaMekaniikat();
-pelinakyma.aloitaNakyma();
