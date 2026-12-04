@@ -5,7 +5,7 @@ const nakyma = document.getElementById("nakyma");
 export function aloitaNakyma() {
     nakyma.innerHTML = `
         <header id="yla-palkki">
-            <button id="takaisin-nappi">
+            <button id="peli-takaisin-nappi">
             ⇦
             </button>
 

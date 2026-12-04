@@ -82,12 +82,12 @@ button:active {
 }
 
 #pelin-nimi {
-    font-family: Rye, sans-serif;
+    font-family: var(--otsikko-fontti);
     font-size: 36px;
     color: var(--paavari);
 }
 
-#takaisin-nappi {
+#peli-takaisin-nappi {
     width: 56px;
     height: 56px;
     color: var(--paavari);
