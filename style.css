@@ -1,5 +1,6 @@
 :root {
     --paavari: #00008b;
+    --pelaaja-puoli-vari: #000067;
 
     --teksti-vari: #ffffff;
 
@@ -30,9 +31,9 @@ body {
     background-color: var(--paavari);
 }
 
-div {
+/* div {
     border: 1px solid black;
-}
+} */
 
 button {
     background-color: var(--nappi-vari1);
@@ -70,16 +71,19 @@ button:active {
 .pelaaja-puoli {
     display: flex;
     flex-direction: column;
-    max-width: 100%;
     width: 100%;
-    gap: 7.5%;
+    gap: 5%;
+    min-height: 90vh;
+    background-color: var(--pelaaja-puoli-vari);
+    padding: 1%;
+    border-radius: 10px;
 }
 
 .pakka {
     display: flex;
     flex-wrap: wrap;
     height: auto;
-    gap: .05%;
+    gap: 1%;
 }
 
 .kortti {
@@ -108,8 +112,9 @@ button:active {
 .toiminnot {
     display: flex;
     flex-direction: column;
-    gap: 7.5%;
+    gap: 2.5%;
     flex: 1;
+    margin-top: auto;
 }
 
 .toiminnot-otsikko {
@@ -133,7 +138,7 @@ button:active {
 
 .napit {
     display: flex;
-    align-items: center;
+    align-items: end;
     justify-content: space-around;
     height: 100%;
 }
@@ -149,7 +154,7 @@ button:active {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 140px 20px 40px;
+    padding: 80px 20px 40px;
     box-sizing: border-box;
     text-align: center;
 }

@@ -30,6 +30,8 @@ export function vuoroMekaniikat() {
         var omaPakka = pelaaja ? pelaaja1Pakka : pelaaja2Pakka;
 
         var nostettuKortti = omaPakka[Math.floor(Math.random() * omaPakka.length)];
+
+        pelinakyma.toimintaNakyma(nostettuKortti);
         
         if (huonotKortit.includes(nostettuKortti) && kasi.includes(nostettuKortti)) {
             /* Pelaaja nosti toisen huonon kortin */
@@ -81,6 +83,11 @@ export function vuoroMekaniikat() {
             pelinakyma.vuoroNakyma(!pelaaja);
         }
     })
+
+    if (typeof nostettuKortti === "undefined") {
+        pelinakyma.toimintaNakyma(null);
+        return;
+    }
 }
 
 export function lopetusMekaniikat() {
