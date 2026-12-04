@@ -15,6 +15,4 @@ function aloitaPeli() {
     pelinakyma.aloitaNakyma();
 }
 naytaAloitus();
-/* DEBUG */
-//pelimekaniikat.aloitaMekaniikat();
-//pelinakyma.aloitaNakyma();
+

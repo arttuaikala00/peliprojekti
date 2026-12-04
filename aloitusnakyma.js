@@ -6,7 +6,7 @@ export function naytaAloitusNakyma(aloitaPeli, naytaOhjeet) {
 
             <h1>KULTAPELI</h1>
 
-            <p>Kerää mahdollisimman monta kultakimpaletta!</p>
+            <p>Kerää kaikki kultakimpaleet!</p>
 
             <button id="aloita-nappi">
                 Aloita peli

@@ -4,6 +4,14 @@ const nakyma = document.getElementById("nakyma");
 
 export function aloitaNakyma() {
     nakyma.innerHTML = `
+        <header id="yla-palkki">
+            <button id="takaisin-nappi">
+            ⇦
+            </button>
+
+            <h1 id="pelin-nimi">Kultapeli</h1>
+        </header>
+
         <div class="peli-nakyma">
             <div class="pelaaja-puoli" id="pelaaja1">
                 <div class="pakka"></div>
@@ -26,6 +34,7 @@ export function aloitaNakyma() {
     tulostaPakka(true);
     tulostaPakka(false);
     vuoroNakyma(true);
+    pelimekaniikat.takaisinNappi();
 }
 
 export function tulostaPakka(pelaaja) {
@@ -61,14 +70,14 @@ export function vuoroNakyma(pelaaja) {
         <div class="kasi"></div>
 
         <div class="napit">
-            <button id="nosta-nappi">Nosta</button>
+            <button id="nosta-nappi">Etsi</button>
             <button id="jaa-nappi">Jää</button>
         </div>
     `;
 
     var pelaajaVuoro = pelaaja ? "1" : "2";
     const toisenVuoro = `
-        <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro.</h4></div>
+        <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro</h4></div>
     `;
 
     pelaaja1Toiminnot.innerHTML = pelaaja ? omaVuoro : toisenVuoro;
@@ -133,4 +142,34 @@ export function lopetusNakyma(voittaja) {
         document.body.appendChild(lopetusDialogi);
         lopetusDialogi.showModal();
         pelimekaniikat.lopetusMekaniikat();
+}
+
+export function toimintaNakyma(kortti) {
+    const toimintaTulostus = document.querySelector(".toiminnot-nakyma");
+    
+    if (!kortti) {
+        toimintaTulostus.innerHTML = `
+            <h4 class="toiminnot-otsikko">Etsi kultakimpaleet</h4>
+        `;
+    } else {
+        var tulostettavaMuoto;
+        switch (kortti) {
+            case "kulta":
+                tulostettavaMuoto = "kultakimpaleen";
+                break;
+            case "hiili":
+                tulostettavaMuoto = "hiiltä";
+                break;
+            case "sora":
+                tulostettavaMuoto = "soraa";
+                break;
+            case "hiekka":
+                tulostettavaMuoto = "hiekkaa";
+                break;
+        }
+
+        toimintaTulostus.innerHTML = `
+            <h4 class="toiminnot-otsikko">Nostit ${tulostettavaMuoto}</h4>
+        `;
+    }
 }
