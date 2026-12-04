@@ -2,14 +2,19 @@ import * as aloitusnakyma from "./aloitusnakyma.js";
 import * as pelimekaniikat from "./pelimekaniikat.js";
 import * as pelinakyma from "./pelinakyma.js";
 
-aloitusnakyma.naytaAloitusNakyma();
+function naytaAloitus() {
+    aloitusnakyma.naytaAloitusNakyma(aloitaPeli, naytaOhjeet);
+}
 
-const aloitaNappi = document.getElementById("aloita-nappi");
-aloitaNappi.addEventListener("click", () => {
+function naytaOhjeet() {
+    aloitusnakyma.naytaOhjeNakyma(naytaAloitus);
+}
+
+function aloitaPeli() {
     pelimekaniikat.aloitaMekaniikat();
     pelinakyma.aloitaNakyma();
-});
-
+}
+naytaAloitus();
 /* DEBUG */
-pelimekaniikat.aloitaMekaniikat();
-pelinakyma.aloitaNakyma();
+//pelimekaniikat.aloitaMekaniikat();
+//pelinakyma.aloitaNakyma();
