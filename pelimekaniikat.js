@@ -114,3 +114,20 @@ export function lopetusMekaniikat() {
         });
     });
 }
+
+export function takaisinNappi() {
+    document.getElementById("takaisin-nappi").addEventListener("click", () => {
+            pelaaja1Pankki = [];
+            pelaaja2Pankki = [];
+            kasi = [];
+            
+            aloitusnakyma.naytaAloitusNakyma();
+            
+            const aloitaNappi = document.getElementById("aloita-nappi");
+
+            aloitaNappi.addEventListener("click", () => {
+                aloitaMekaniikat();
+                pelinakyma.aloitaNakyma();
+            });
+    });
+}

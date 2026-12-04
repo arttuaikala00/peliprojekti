@@ -65,6 +65,34 @@ button:active {
     width: 100%;
     gap: 2.5%;
     padding: 2%;
+    padding-top: 44px;
+}
+
+#yla-palkki {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background-color: #ffd700;
+    border-bottom: 1px solid black;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+#pelin-nimi {
+    font-family: Rye, sans-serif;
+    font-size: 34px;
+    color: black;
+}
+
+#takaisin-nappi {
+    width: 150px;
+    height: 30px;
+    margin-left: 10px;
+    background-color: black;
+    color: white;
 }
 
 .pelaaja-puoli {
@@ -266,3 +294,4 @@ button:active {
 #lopetus-dialogi button:hover {
     transform: scale(1.1);
 }
+

@@ -5,6 +5,14 @@ const nakyma = document.getElementById("nakyma");
 export function aloitaNakyma() {
     nakyma.innerHTML = `
         <div class="peli-nakyma">
+            <header id="yla-palkki">
+                <button id="takaisin-nappi">
+                Takaisin Alkuun
+                </button>
+
+                <h1 id="pelin-nimi">Kultapeli</h1>
+            </header>
+
             <div class="pelaaja-puoli" id="pelaaja1">
                 <div class="pakka"></div>
 
@@ -26,6 +34,7 @@ export function aloitaNakyma() {
     tulostaPakka(true);
     tulostaPakka(false);
     vuoroNakyma(true);
+    pelimekaniikat.takaisinNappi();
 }
 
 export function tulostaPakka(pelaaja) {
