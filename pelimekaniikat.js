@@ -68,6 +68,14 @@ export function vuoroMekaniikat() {
         pelinakyma.tulostaPakka(!pelaaja);
         pelinakyma.tulostaPankki(pelaaja);
 
+            /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
+        const huonotKortit = kasi.filter(kortti => kortti !== "kulta");
+
+        /* Jos huonoja kortteja ei ole yhtään, deaktivoidaan Jää-nappi */
+        if (huonotKortit.length === 0) {
+            jaaNappi.disabled = true;
+       }
+
         /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
         if (omaPankki.length === 5) {
             let voittaja;
