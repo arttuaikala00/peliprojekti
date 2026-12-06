@@ -2,7 +2,7 @@ import * as aloitusnakyma from "./aloitusnakyma.js";
 import * as pelimekaniikat from "./pelimekaniikat.js";
 import * as pelinakyma from "./pelinakyma.js";
 
-function naytaAloitus() {
+export function naytaAloitus() {
     aloitusnakyma.naytaAloitusNakyma(aloitaPeli, naytaOhjeet);
 }
 
@@ -15,4 +15,3 @@ function aloitaPeli() {
     pelinakyma.aloitaNakyma();
 }
 naytaAloitus();
-

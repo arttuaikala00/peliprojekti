@@ -1,5 +1,5 @@
 import * as pelinakyma from "./pelinakyma.js";
-import * as aloitusnakyma from "./aloitusnakyma.js";
+import * as peli from "./peli.js";
 
 export let pelaaja1Pakka;
 export let pelaaja2Pakka;
@@ -119,30 +119,17 @@ export function lopetusMekaniikat() {
     aloitusNakymaNappi.addEventListener("click", () => {
         nollaaPeli();
         
-        aloitusnakyma.naytaAloitusNakyma();
-        
-        const aloitaNappi = document.getElementById("aloita-nappi");
-
-        aloitaNappi.addEventListener("click", () => {
-            aloitaMekaniikat();
-            pelinakyma.aloitaNakyma();
+        peli.naytaAloitus();
         });
-    });
 }
 
+
 export function takaisinNappi() {
-    document.getElementById("takaisin-nappi").addEventListener("click", () => {
+    document.getElementById("peli-takaisin-nappi").addEventListener("click", () => {
             pelaaja1Pankki = [];
             pelaaja2Pankki = [];
             kasi = [];
             
-            aloitusnakyma.naytaAloitusNakyma();
-            
-            const aloitaNappi = document.getElementById("aloita-nappi");
-
-            aloitaNappi.addEventListener("click", () => {
-                aloitaMekaniikat();
-                pelinakyma.aloitaNakyma();
+            peli.naytaAloitus();
             });
-    });
 }

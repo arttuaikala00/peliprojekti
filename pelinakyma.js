@@ -143,6 +143,13 @@ export function lopetusNakyma(voittaja) {
         `;
 
         document.body.appendChild(lopetusDialogi);
+
+        lopetusDialogi.addEventListener("keydown", (evt) => {
+            if (evt.key === "Escape") {
+                evt.preventDefault();
+            }
+        });
+
         lopetusDialogi.showModal();
         pelimekaniikat.lopetusMekaniikat();
 }
