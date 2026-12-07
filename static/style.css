@@ -112,7 +112,7 @@ button:active {
     display: flex;
     flex-wrap: wrap;
     height: auto;
-    gap: 1%;
+    gap: 5px;
 }
 
 .kortti {
@@ -156,7 +156,7 @@ button:active {
 
 .kasi {
     display: flex;
-    gap: 1.5%;
+    gap: 5px;
     min-height: var(--kortti-koko);
 }
 
@@ -172,7 +172,7 @@ button:active {
 
 .pankki {
     display: flex;
-    gap: 1.5%;
+    gap: 5px;
     min-height: var(--kortti-koko);
 }
 
