@@ -77,6 +77,8 @@ export function vuoroMekaniikat() {
        }
 
         /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
+        /* Kokeilin: if (omaPankki.length === 4 && nostettuKortti === "kulta") -Kimmo*/
+
         if (omaPankki.length === 5) {
             let voittaja;
 
