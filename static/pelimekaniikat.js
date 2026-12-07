@@ -6,6 +6,7 @@ export let pelaaja2Pakka;
 export let pelaaja1Pankki = [];
 export let pelaaja2Pankki = [];
 export let kasi = [];
+export let vuorossa = true;
 
 export function aloitaMekaniikat() {
     const aloitusPakka = [
@@ -44,6 +45,7 @@ export function vuoroMekaniikat() {
 
             pelinakyma.tulostaPakka(pelaaja);
             pelinakyma.tulostaKasi();
+            vuorossa = !pelaaja;
             pelinakyma.vuoroNakyma(!pelaaja);
         } else  {
             /* Pelaaja nosti kullan tai ensimmäisen huonon kortin */
@@ -77,6 +79,7 @@ export function vuoroMekaniikat() {
         pelinakyma.tulostaKasi();
         pelinakyma.tulostaPakka(!pelaaja);
         pelinakyma.tulostaPankki(pelaaja);
+        vuorossa = !pelaaja;
         pelinakyma.vuoroNakyma(!pelaaja);
 
             /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
@@ -131,4 +134,24 @@ export function takaisinNappi() {
             
             peli.naytaAloitus();
             });
+}
+
+export function haePelinTila() {
+    return {
+        pelaaja1Pakka: pelaaja1Pakka,
+        pelaaja2Pakka: pelaaja2Pakka,
+        pelaaja1Pankki: pelaaja1Pankki,
+        pelaaja2Pankki: pelaaja2Pankki,
+        kasi: kasi,
+        vuorossa: vuorossa
+    };
+}
+
+export function asetaPelinTila(pelintila) {
+    pelaaja1Pakka = pelintila.pelaaja1Pakka;
+    pelaaja2Pakka = pelintila.pelaaja2Pakka;
+    pelaaja1Pankki = pelintila.pelaaja1Pankki;
+    pelaaja2Pankki = pelintila.pelaaja2Pankki;
+    kasi = pelintila.kasi;
+    vuorossa = pelintila.vuorossa;
 }

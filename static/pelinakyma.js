@@ -10,6 +10,10 @@ export function aloitaNakyma() {
             </button>
 
             <h1 id="pelin-nimi">Kultapeli</h1>
+            <div id="tallennus-napit">
+                <button id="tallenna-nappi">Tallenna peli</button>
+                <button id="lataa-nappi">Lataa peli</button>
+            </div>
         </header>
 
         <div class="peli-nakyma">
@@ -33,8 +37,13 @@ export function aloitaNakyma() {
 
     tulostaPakka(true);
     tulostaPakka(false);
-    vuoroNakyma(true);
+    tulostaPankki(true);
+    tulostaPankki(false);
+    vuoroNakyma(pelimekaniikat.vuorossa);
+    tulostaKasi();
     pelimekaniikat.takaisinNappi();
+    document.getElementById("tallenna-nappi").addEventListener("click", tallennaPeli);
+    document.getElementById("lataa-nappi").addEventListener("click", lataaPeli);
 }
 
 export function tulostaPakka(pelaaja) {
@@ -181,5 +190,49 @@ export function toimintaNakyma(kortti) {
         toimintaTulostus.innerHTML = `
             <h4 class="toiminnot-otsikko">Nostit ${tulostettavaMuoto}</h4>
         `;
+    }
+}
+
+async function tallennaPeli() {
+    const pelitila = pelimekaniikat.haePelinTila();
+
+    try {
+        const vastaus = await fetch("/api/tallennus", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(pelitila)
+        });
+
+        const tulos = await vastaus.json();
+
+        if (!vastaus.ok) {
+            throw new Error(tulos.virhe);
+        }
+        
+        alert("Peli tallennettu");
+    
+    } catch (virhe) {
+        alert("Pelin tallentaminen epäonnistui");
+        console.error(virhe);
+    }
+}
+
+async function lataaPeli() {
+    try {
+        const vastaus = await fetch("/lataus")
+        const pelitila = await vastaus.json();
+
+        if (!vastaus.ok) {
+            throw new Error(pelitila.virhe);
+        }
+        pelimekaniikat.asetaPelinTila(pelitila);
+        aloitaNakyma();
+        alert("Peli ladattu");
+
+    } catch (virhe) {
+        alert("Pelin lataaminen epäonnistui" + virhe.message);
+        console.error(virhe);
     }
 }
