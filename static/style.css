@@ -241,11 +241,32 @@ button:active {
     margin-top: 56px;
 }
 
+#ohjenakyma > h1 {
+    font-size: 42px;
+    text-decoration: underline;
+    text-decoration-color: var(--nappi-vari1);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+    margin-bottom: 20px;
+}
 .ohjeet-sisalto ul {
     list-style: none;
     padding: 0;
     margin: 15px auto 25px;
     text-align: center;
+}
+
+.ohjeet-sisalto h2 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.ohjeet-sisalto p {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    text-align: center;
+    line-height: 1.6;
+    word-spacing: 1px;
 }
 #ohjeet-nappi {
     width: min(300px, 75%);
