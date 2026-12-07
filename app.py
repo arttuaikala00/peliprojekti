@@ -13,9 +13,11 @@ def aloitussivu():
 @app.route("/api/tallennus", methods=["POST"])
 def tallenna_peli():
     tallennus = request.get_json()
+    if tallennus is None:
+        return jsonify({"virhe": "Tallennettavaa tietoa ei ole"}), 400
 
     try:
-        with open("tallennustiedosto", "w", encoding="UTF-8") as tiedosto:
+        with open(tallennustiedosto, "w", encoding="UTF-8") as tiedosto:
             json.dump(tallennus, tiedosto, ensure_ascii=False, indent=4)
         return jsonify({"viesti": "Peli tallennettu"})
 
@@ -26,7 +28,7 @@ def tallenna_peli():
 def lataus():
 
     try:
-        with open("tallennustiedosto", "r", encoding="UTF-8") as tiedosto:
+        with open(tallennustiedosto, "r", encoding="UTF-8") as tiedosto:
             tallennus = json.load(tiedosto)
 
         return jsonify(tallennus)

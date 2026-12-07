@@ -370,3 +370,29 @@ button:active {
     transform: scale(1.1);
 }
 
+#tallenna-nappi,
+#lataa-nappi {
+    background-color: var(--nappi-vari1);
+    color: var(--paavari);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+#tallenna-nappi:hover,
+#lataa-nappi:hover {
+    background-color: var(--nappi-hover);
+    color: var(--teksti-hover-vari);
+    box-shadow: none;
+}
+
+#tallennus-napit {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 10px;
+}
