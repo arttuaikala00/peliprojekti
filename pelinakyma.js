@@ -76,7 +76,7 @@ export function vuoroNakyma(pelaaja) {
     `;
 
     var pelaajaVuoro = pelaaja ? "1" : "2";
-    setTimeout(() => {
+   // setTimeout(() => {
         const toisenVuoro = `
         <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro</h4></div>
     `;
@@ -85,7 +85,7 @@ export function vuoroNakyma(pelaaja) {
     pelaaja2Toiminnot.innerHTML = pelaaja ? toisenVuoro : omaVuoro;
 
     pelimekaniikat.vuoroMekaniikat();
-    }, 1500);
+   // }, 1500);
 
 }
 
