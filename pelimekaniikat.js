@@ -1,0 +1,134 @@
+import * as pelinakyma from "./pelinakyma.js";
+import * as peli from "./peli.js";
+
+export let pelaaja1Pakka;
+export let pelaaja2Pakka;
+export let pelaaja1Pankki = [];
+export let pelaaja2Pankki = [];
+export let kasi = [];
+
+export function aloitaMekaniikat() {
+    const aloitusPakka = [
+        ...Array(5).fill("kulta"),
+        ...Array(4).fill("hiili"),
+        ...Array(4).fill("sora"),
+        ...Array(4).fill("hiekka")
+    ];
+
+    pelaaja1Pakka = [...aloitusPakka];
+    pelaaja2Pakka = [...aloitusPakka];
+}
+
+export function vuoroMekaniikat() {
+    const nostaNappi = document.getElementById("nosta-nappi");
+    const jaaNappi = document.getElementById("jaa-nappi");
+    const huonotKortit = ["hiili", "sora", "hiekka"];
+    var pelaaja = nostaNappi.closest(".pelaaja-puoli").id === "pelaaja1";
+    var alkPerPakka = pelaaja ? [...pelaaja1Pakka] : [...pelaaja2Pakka];
+
+    nostaNappi.addEventListener("click", () => {
+        var omaPakka = pelaaja ? pelaaja1Pakka : pelaaja2Pakka;
+
+        var nostettuKortti = omaPakka[Math.floor(Math.random() * omaPakka.length)];
+
+        pelinakyma.toimintaNakyma(nostettuKortti);
+        
+        if (huonotKortit.includes(nostettuKortti) && kasi.includes(nostettuKortti)) {
+            /* Pelaaja nosti toisen huonon kortin */
+            kasi = [];
+            if (pelaaja) {
+                pelaaja1Pakka = [...alkPerPakka];
+            } else {
+                pelaaja2Pakka = [...alkPerPakka];
+            }
+
+            pelinakyma.tulostaPakka(pelaaja);
+            pelinakyma.tulostaKasi();
+            pelinakyma.vuoroNakyma(!pelaaja);
+        } else  {
+            /* Pelaaja nosti kullan tai ensimmäisen huonon kortin */
+            kasi.push(nostettuKortti);
+            omaPakka.splice(omaPakka.indexOf(nostettuKortti), 1);
+
+            pelinakyma.tulostaKasi();
+            pelinakyma.tulostaPakka(pelaaja);
+            
+        }   if (!omaPakka.includes("kulta")) {
+                let voittaja;
+
+                if (pelaaja) {
+                    voittaja = "Pelaaja 1";
+                } else {
+                    voittaja = "Pelaaja 2";
+                } 
+                pelinakyma.lopetusNakyma(voittaja);
+
+        }
+    })
+
+    jaaNappi.addEventListener("click", () => {
+        var omaPankki = pelaaja ? pelaaja1Pankki : pelaaja2Pankki;
+        var kaverinPakka = pelaaja ? pelaaja2Pakka : pelaaja1Pakka;
+
+        /* Lisää kullat omaan pankkiin ja huonot kaverin pakkaan */
+        omaPankki.push(...kasi.filter(kortti => kortti === "kulta"));
+        kaverinPakka.push(...kasi.filter(kortti => kortti !== "kulta"));
+        kasi = [];
+
+        pelinakyma.tulostaKasi();
+        pelinakyma.tulostaPakka(!pelaaja);
+        pelinakyma.tulostaPankki(pelaaja);
+        pelinakyma.vuoroNakyma(!pelaaja);
+
+            /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
+        const huonotKortit = kasi.filter(kortti => kortti !== "kulta");
+
+        /* Jos huonoja kortteja ei ole yhtään, deaktivoidaan Jää-nappi */
+        if (huonotKortit.length === 0) {
+            jaaNappi.disabled = true;
+       }
+
+        /* Kokeilin: if (omaPankki.length === 4 && nostettuKortti === "kulta") -Kimmo*/
+    })
+
+    if (typeof nostettuKortti === "undefined") {
+        pelinakyma.toimintaNakyma(null);
+        return;
+    }
+}
+
+export function lopetusMekaniikat() {
+    const uusiPeliNappi = document.getElementById("uusi-peli-nappi");
+    const aloitusNakymaNappi = document.getElementById("aloitusnakyma-nappi");
+
+    function nollaaPeli() {
+        pelaaja1Pankki = [];
+        pelaaja2Pankki = [];
+        kasi = [];
+        document.querySelector("#lopetus-dialogi").remove();
+    }
+
+    uusiPeliNappi.addEventListener("click", () => {
+        nollaaPeli();
+
+        aloitaMekaniikat();
+        pelinakyma.aloitaNakyma();
+    });
+
+    aloitusNakymaNappi.addEventListener("click", () => {
+        nollaaPeli();
+        
+        peli.naytaAloitus();
+        });
+}
+
+
+export function takaisinNappi() {
+    document.getElementById("peli-takaisin-nappi").addEventListener("click", () => {
+            pelaaja1Pankki = [];
+            pelaaja2Pankki = [];
+            kasi = [];
+            
+            peli.naytaAloitus();
+            });
+}
