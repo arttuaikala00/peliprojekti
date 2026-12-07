@@ -25,7 +25,7 @@ Kultapeli on kaksinpeli, missä tavoitteena on kerätä kaikki kullakimpaleet om
 - Versiohallinta: Git ja Github
 
 ### Ohjeet ja sovelluksen käynnistäminen
-Avaa linkki: 
+Avaa linkki: https://peliprojekti.onrender.com/
 
 ### Työnjako
 - Aaretti, tein pelin lopetuksen toiminnot, pelille yläpalkin, sekä näille toimivat napit ja CSS:ssää.
