@@ -27,6 +27,14 @@ export function naytaAloitusNakyma(aloitaPeli, naytaOhjeet) {
 
 export function naytaOhjeNakyma(naytaAloitus) {
     nakyma.innerHTML = `
+        <header id="yla-palkki">
+            <button id="peli-takaisin-nappi">
+            ⇦
+            </button>
+
+            <h1 id="pelin-nimi">Kultapeli</h1>
+        </header>
+        
         <section id="ohjenakyma">
             <h1>PELIN OHJEET</h1>
 

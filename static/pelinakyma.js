@@ -76,7 +76,8 @@ export function vuoroNakyma(pelaaja) {
     `;
 
     var pelaajaVuoro = pelaaja ? "1" : "2";
-    const toisenVuoro = `
+   // setTimeout(() => {
+        const toisenVuoro = `
         <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro</h4></div>
     `;
 
@@ -84,6 +85,8 @@ export function vuoroNakyma(pelaaja) {
     pelaaja2Toiminnot.innerHTML = pelaaja ? toisenVuoro : omaVuoro;
 
     pelimekaniikat.vuoroMekaniikat();
+   // }, 1500);
+
 }
 
 export function tulostaPankki(pelaaja) {
@@ -140,6 +143,13 @@ export function lopetusNakyma(voittaja) {
         `;
 
         document.body.appendChild(lopetusDialogi);
+
+        lopetusDialogi.addEventListener("keydown", (evt) => {
+            if (evt.key === "Escape") {
+                evt.preventDefault();
+            }
+        });
+
         lopetusDialogi.showModal();
         pelimekaniikat.lopetusMekaniikat();
 }

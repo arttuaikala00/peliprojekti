@@ -1,5 +1,5 @@
 import * as pelinakyma from "./pelinakyma.js";
-import * as aloitusnakyma from "./aloitusnakyma.js";
+import * as peli from "./peli.js";
 
 export let pelaaja1Pakka;
 export let pelaaja2Pakka;
@@ -68,7 +68,17 @@ export function vuoroMekaniikat() {
         pelinakyma.tulostaPakka(!pelaaja);
         pelinakyma.tulostaPankki(pelaaja);
 
+            /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
+        const huonotKortit = kasi.filter(kortti => kortti !== "kulta");
+
+        /* Jos huonoja kortteja ei ole yhtään, deaktivoidaan Jää-nappi */
+        if (huonotKortit.length === 0) {
+            jaaNappi.disabled = true;
+       }
+
         /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
+        /* Kokeilin: if (omaPankki.length === 4 && nostettuKortti === "kulta") -Kimmo*/
+
         if (omaPankki.length === 5) {
             let voittaja;
 
@@ -111,30 +121,17 @@ export function lopetusMekaniikat() {
     aloitusNakymaNappi.addEventListener("click", () => {
         nollaaPeli();
         
-        aloitusnakyma.naytaAloitusNakyma();
-        
-        const aloitaNappi = document.getElementById("aloita-nappi");
-
-        aloitaNappi.addEventListener("click", () => {
-            aloitaMekaniikat();
-            pelinakyma.aloitaNakyma();
+        peli.naytaAloitus();
         });
-    });
 }
 
+
 export function takaisinNappi() {
-    document.getElementById("takaisin-nappi").addEventListener("click", () => {
+    document.getElementById("peli-takaisin-nappi").addEventListener("click", () => {
             pelaaja1Pankki = [];
             pelaaja2Pankki = [];
             kasi = [];
             
-            aloitusnakyma.naytaAloitusNakyma();
-            
-            const aloitaNappi = document.getElementById("aloita-nappi");
-
-            aloitaNappi.addEventListener("click", () => {
-                aloitaMekaniikat();
-                pelinakyma.aloitaNakyma();
+            peli.naytaAloitus();
             });
-    });
 }
