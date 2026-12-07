@@ -12,7 +12,14 @@ Kultapeli on kaksinpeli, missä tavoitteena on kerätä kaikki kullakimpaleet om
 - Kimmo Koskiala
 
 ### Käytetyt teknologiat
+- Ohjelmointikieli: JavaScript, Python
+- Käyttöliittymä: HTML ja CSS
+- Kehitysympäristö: Visual Studio Code
+- Taustapalvelu: Flask
+- Versiohallinta: Git
 
 ### Ohjeet ja sovelluksen käynnistäminen
 
+
 ### Työnjako
+ - Aaretti, tein pelin lopetuksen toiminnot, pelille yläpalkin, sekä näille toimivat napit ja CSS:ssää.
