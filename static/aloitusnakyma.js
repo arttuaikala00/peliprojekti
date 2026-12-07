@@ -41,8 +41,7 @@ export function naytaOhjeNakyma(naytaAloitus) {
             <div class="ohjeet-sisalto">
                 <h2>PELIN TAVOITE</h2>
                 <p>
-                Kultapeli on kahden pelaajan peli, jossa tavoitteena on kerätä kaikki viisi kultaa omaan pankkiin.
-                Pelin voittaa se, joka onnistuu keräämään kaikki kullat ensimmäisenä.
+                Kultapeli on kaksinpeli, missä tavoitteena on kerätä kaikki kultakimpaleet omasta pakasta. Pelin voittaa pelaaja, joka kerää kaikki viisi kultakimpaletta ensin. Pakassa on kullan lisäksi neljä hiiltä, soraa ja hiekkaa. Jos pelaaja nostaa kaksi samantyyppistä huonoa kiveä, pelaaja menettää kaikki nostamansa kullat ja huonot kortit menevät takaisin omaan pakkaan. Pelaajan nostamat huonot kortit, jotka kädessä pelaaja jää, siirtyvät vastustajan pakkaan ja kullat omaan pankkiin.
                 </p>
                 <h2>PELIN SISÄLTÖ</h2>
                 <p>
