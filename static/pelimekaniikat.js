@@ -89,9 +89,6 @@ export function vuoroMekaniikat() {
         if (huonotKortit.length === 0) {
             jaaNappi.disabled = true;
        }
-
-        /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
-        /* Kokeilin: if (omaPankki.length === 4 && nostettuKortti === "kulta") -Kimmo*/
     })
 
     if (typeof nostettuKortti === "undefined") {
