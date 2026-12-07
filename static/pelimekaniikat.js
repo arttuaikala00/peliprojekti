@@ -52,6 +52,16 @@ export function vuoroMekaniikat() {
 
             pelinakyma.tulostaKasi();
             pelinakyma.tulostaPakka(pelaaja);
+
+        } if (!omaPakka.includes("kulta")) {
+            let voittaja;
+        
+            if (pelaaja) {
+                 voittaja = "Pelaaja 1";
+            } else {
+                voittaja = "Pelaaja 2";
+            } 
+                pelinakyma.lopetusNakyma(voittaja);
         }
     })
 
@@ -67,6 +77,7 @@ export function vuoroMekaniikat() {
         pelinakyma.tulostaKasi();
         pelinakyma.tulostaPakka(!pelaaja);
         pelinakyma.tulostaPankki(pelaaja);
+        pelinakyma.vuoroNakyma(!pelaaja);
 
             /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
         const huonotKortit = kasi.filter(kortti => kortti !== "kulta");
@@ -78,20 +89,6 @@ export function vuoroMekaniikat() {
 
         /* Jos vuoron lopettanut pelaaja saa pankkiin 5 korttia lopettaa pelin*/
         /* Kokeilin: if (omaPankki.length === 4 && nostettuKortti === "kulta") -Kimmo*/
-
-        if (omaPankki.length === 5) {
-            let voittaja;
-
-            if (pelaaja) {
-                voittaja = "Pelaaja 1";
-            } else {
-                voittaja = "Pelaaja 2";
-            } 
-            pelinakyma.lopetusNakyma(voittaja);
-
-        } else {
-            pelinakyma.vuoroNakyma(!pelaaja);
-        }
     })
 
     if (typeof nostettuKortti === "undefined") {
