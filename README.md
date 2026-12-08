@@ -30,4 +30,4 @@ Avaa linkki: https://peliprojekti.onrender.com/
 ### Työnjako
 - Aaretti, tein pelin lopetuksen toiminnot, pelille yläpalkin, sekä näille toimivat napit ja CSS:ssää.
 - Arttu: Pelin toiminnot, pelinäkymän rakenne ja CSS, Flaski ja pelin julkasu
-- Tuomas: Aloitussivu, ohjesivu, pelin tallentaminen ja lataaminen, CSS, Flask
+- Tuomas: Aloitussivu, ohjesivu, pelin tallentaminen ja lataaminen, CSS
