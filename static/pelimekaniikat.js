@@ -27,6 +27,34 @@ export function vuoroMekaniikat() {
     var pelaaja = nostaNappi.closest(".pelaaja-puoli").id === "pelaaja1";
     var alkPerPakka = pelaaja ? [...pelaaja1Pakka] : [...pelaaja2Pakka];
 
+      // --- Näppäimistöohjaus ---
+document.addEventListener('keydown', (event) => {
+    // Estetään nuolinäppäimiä vierittämästä sivua
+    if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+    }
+
+    // Tarkistetaan, onko juuri tämän pelaajan vuoro 
+    if (vuorossa !== pelaaja) return;
+
+    // Pelaaja 1: A = nosta, D = jää
+    if (pelaaja) {
+      if (event.key.toLowerCase() === 'a') {
+        nostaNappi.click();
+      } else if (event.key.toLowerCase() === 'd') {
+        jaaNappi.click();
+      }
+    } 
+    // Pelaaja 2: Vasen nuoli = nosta, Oikea nuoli = jää
+    else {
+      if (event.key === 'ArrowLeft') {
+        nostaNappi.click();
+      } else if (event.key === 'ArrowRight') {
+        jaaNappi.click();
+      }
+    }
+  });
+
     nostaNappi.addEventListener("click", () => {
         var omaPakka = pelaaja ? pelaaja1Pakka : pelaaja2Pakka;
 
@@ -36,6 +64,8 @@ export function vuoroMekaniikat() {
         
         if (huonotKortit.includes(nostettuKortti) && kasi.includes(nostettuKortti)) {
             /* Pelaaja nosti toisen huonon kortin */
+            console.log("Nostit toisen huonon kortin!");
+            
             kasi = [];
             if (pelaaja) {
                 pelaaja1Pakka = [...alkPerPakka];
@@ -54,6 +84,10 @@ export function vuoroMekaniikat() {
 
             pelinakyma.tulostaKasi();
             pelinakyma.tulostaPakka(pelaaja);
+
+            // Tarkistetaan, onko kädessä yhtään huonoa korttia
+            const onkoHuonojaKortteja = kasi.some(kortti => huonotKortit.includes(kortti));
+            jaaNappi.disabled = !onkoHuonojaKortteja;
 
         } if (!omaPakka.includes("kulta")) {
             let voittaja;
