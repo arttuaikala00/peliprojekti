@@ -9,6 +9,7 @@ Kultapeli on kaksinpeli, missä tavoitteena on kerätä kaikki kultakimpaleet om
 - Peli tulostaa molempien pelaajien pakan
 - Pelaajat voi etsiä kiviä pakasta
 - Pelaajat voi tallettaa nostamansa kullat omaan pankkiin ja siirtää huonot kivet kaverin pakkaan
+- Peliä voi pelata niin hiirellä kuin näppäimistölläkin
 - Peli päättyy kuin toinen pelaajista on nostanut kaikki kullat pakastaan
 
 ### Ryhmän jäsenet 
@@ -30,4 +31,5 @@ Avaa linkki: https://peliprojekti.onrender.com/
 ### Työnjako
 - Aaretti, tein pelin lopetuksen toiminnot, pelille yläpalkin, sekä näille toimivat napit ja CSS:ssää.
 - Arttu: Pelin toiminnot, pelinäkymän rakenne ja CSS, Flaski ja pelin julkasu
+- Kimmo: Jää-napin deaktivointi, näppäimistöohjaus ja viive vuoron vaihtuessa (ei vielä toimi)
 - Tuomas: Aloitussivu, ohjesivu, pelin tallentaminen ja lataaminen, CSS
