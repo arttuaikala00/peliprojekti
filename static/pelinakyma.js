@@ -75,7 +75,7 @@ export function vuoroNakyma(pelaaja) {
     const pelaaja2Toiminnot = document.querySelector("#pelaaja2 .toiminnot");
 
     const omaVuoro = `
-        <div class="toiminnot-nakyma"></div>
+    <div class="toiminnot-nakyma"></div>
         <div class="kasi"></div>
 
         <div class="napit">
@@ -85,17 +85,14 @@ export function vuoroNakyma(pelaaja) {
     `;
 
     var pelaajaVuoro = pelaaja ? "1" : "2";
-   // setTimeout(() => {
-        const toisenVuoro = `
+    const toisenVuoro = `
         <div class="toiminnot-otsikko"><h4>Pelaaja ${pelaajaVuoro} vuoro</h4></div>
     `;
 
-    pelaaja1Toiminnot.innerHTML = pelaaja ? omaVuoro : toisenVuoro;
-    pelaaja2Toiminnot.innerHTML = pelaaja ? toisenVuoro : omaVuoro;
+        pelaaja1Toiminnot.innerHTML = pelaaja ? omaVuoro : toisenVuoro;
+        pelaaja2Toiminnot.innerHTML = pelaaja ? toisenVuoro : omaVuoro;
 
-    pelimekaniikat.vuoroMekaniikat();
-   // }, 1500);
-
+        pelimekaniikat.vuoroMekaniikat();
 }
 
 export function tulostaPankki(pelaaja) {
