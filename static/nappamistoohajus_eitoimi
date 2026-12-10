@@ -1,0 +1,27 @@
+      // --- Näppäimistöohjaus ---
+document.addEventListener('keydown', (event) => {
+    // Estetään nuolinäppäimiä vierittämästä sivua
+    if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+    }
+
+    // Tarkistetaan, onko juuri tämän pelaajan vuoro 
+    if (vuorossa !== pelaaja) return;
+
+    // Pelaaja 1: A = nosta, D = jää
+    if (pelaaja) {
+      if (event.key.toLowerCase() === 'a') {
+        nostaNappi.click();
+      } else if (event.key.toLowerCase() === 'd') {
+        jaaNappi.click();
+      }
+    } 
+    // Pelaaja 2: Vasen nuoli = nosta, Oikea nuoli = jää
+    else {
+      if (event.key === 'ArrowLeft') {
+        nostaNappi.click();
+      } else if (event.key === 'ArrowRight') {
+        jaaNappi.click();
+      }
+    }
+  });

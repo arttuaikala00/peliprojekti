@@ -31,5 +31,5 @@ Avaa linkki: https://peliprojekti.onrender.com/
 ### Työnjako
 - Aaretti, tein pelin lopetuksen toiminnot, pelille yläpalkin, sekä näille toimivat napit ja CSS:ssää.
 - Arttu: Pelin toiminnot, pelinäkymän rakenne ja CSS, Flaski ja pelin julkasu
-- Kimmo: Jää-napin deaktivointi, näppäimistöohjaus ja viive vuoron vaihtuessa (ei vielä toimi)
+- Kimmo: Jää-napin deaktivointi, viive vuoron vaihtuessa ja näppäimistöohjaus (ei toimi)
 - Tuomas: Aloitussivu, ohjesivu, pelin tallentaminen ja lataaminen, CSS
