@@ -9,7 +9,6 @@ Kultapeli on kaksinpeli, missä tavoitteena on kerätä kaikki kultakimpaleet om
 - Peli tulostaa molempien pelaajien pakan
 - Pelaajat voi etsiä kiviä pakasta
 - Pelaajat voi tallettaa nostamansa kullat omaan pankkiin ja siirtää huonot kivet kaverin pakkaan
-- Peliä voi pelata niin hiirellä kuin näppäimistölläkin
 - Peli päättyy kuin toinen pelaajista on nostanut kaikki kullat pakastaan
 
 ### Ryhmän jäsenet 
