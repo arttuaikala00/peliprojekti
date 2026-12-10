@@ -21,115 +21,109 @@ export function aloitaMekaniikat() {
 }
 
 export function vuoroMekaniikat() {
-    const nostaNappi = document.getElementById("nosta-nappi");
-    const jaaNappi = document.getElementById("jaa-nappi");
-    const huonotKortit = ["hiili", "sora", "hiekka"];
-    var pelaaja = nostaNappi.closest(".pelaaja-puoli").id === "pelaaja1";
-    var alkPerPakka = pelaaja ? [...pelaaja1Pakka] : [...pelaaja2Pakka];
+  const nostaNappi = document.getElementById("nosta-nappi");
+  const jaaNappi = document.getElementById("jaa-nappi");
+  const ilmoitus = document.getElementById("ilmoitus");
+  const huonotKortit = ["hiili", "sora", "hiekka"];
+  const VUORONVAIHTO_VIIVE_MS = 1500;
 
-      // --- Näppäimistöohjaus ---
-document.addEventListener('keydown', (event) => {
-    // Estetään nuolinäppäimiä vierittämästä sivua
-    if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      event.preventDefault();
+  let alkPerPakka = null;
+  let vuoroVaihtumassa = false;
+  jaaNappi.disabled = true;
+
+  function naytaIlmoitus(teksti) {
+    if (!ilmoitus) return;
+    ilmoitus.textContent = teksti;
+  }
+
+  function vaihdaVuoro(seuraavaPelaaja) {
+    vuoroVaihtumassa = true;
+    nostaNappi.disabled = true;
+    jaaNappi.disabled = true;
+
+    setTimeout(() => {
+      vuorossa = seuraavaPelaaja;
+      pelinakyma.vuoroNakyma(vuorossa);
+      naytaIlmoitus("");
+      nostaNappi.disabled = false;
+      vuoroVaihtumassa = false;
+    }, VUORONVAIHTO_VIIVE_MS);
+  }
+
+  nostaNappi.addEventListener("click", () => {
+    if (vuoroVaihtumassa) return;
+
+    const pelaaja = vuorossa;
+    const omaPakka = pelaaja ? pelaaja1Pakka : pelaaja2Pakka;
+
+    if (alkPerPakka === null) {
+      alkPerPakka = [...omaPakka];
     }
 
-    // Tarkistetaan, onko juuri tämän pelaajan vuoro 
-    if (vuorossa !== pelaaja) return;
+    if (omaPakka.length === 0) {
+      pelinakyma.toimintaNakyma(null);
+      return;
+    }
 
-    // Pelaaja 1: A = nosta, D = jää
-    if (pelaaja) {
-      if (event.key.toLowerCase() === 'a') {
-        nostaNappi.click();
-      } else if (event.key.toLowerCase() === 'd') {
-        jaaNappi.click();
+    const indeksi = Math.floor(Math.random() * omaPakka.length);
+    const nostettuKortti = omaPakka[indeksi];
+    pelinakyma.toimintaNakyma(nostettuKortti);
+
+    if (huonotKortit.includes(nostettuKortti) && kasi.includes(nostettuKortti)) {
+      console.log(`Nostit toisen samanlaisen huonon kortin (${nostettuKortti}). Vuoro vaihtuu.`);
+      kasi = [];
+      if (pelaaja) {
+        pelaaja1Pakka = [...alkPerPakka];
+      } else {
+        pelaaja2Pakka = [...alkPerPakka];
       }
-    } 
-    // Pelaaja 2: Vasen nuoli = nosta, Oikea nuoli = jää
-    else {
-      if (event.key === 'ArrowLeft') {
-        nostaNappi.click();
-      } else if (event.key === 'ArrowRight') {
-        jaaNappi.click();
-      }
+      alkPerPakka = null;
+
+      naytaIlmoitus(`Toinen ${nostettuKortti}! Vuoro vaihtuu.`);
+      pelinakyma.tulostaPakka(pelaaja);
+      pelinakyma.tulostaKasi();
+      vaihdaVuoro(!pelaaja);
+      return;
+    }
+
+    naytaIlmoitus("");
+    kasi.push(nostettuKortti);
+    omaPakka.splice(indeksi, 1);
+
+    pelinakyma.tulostaKasi();
+    pelinakyma.tulostaPakka(pelaaja);
+
+    const onkoHuonojaKortteja = kasi.some((kortti) => huonotKortit.includes(kortti));
+    jaaNappi.disabled = kasi.length === 0 || !onkoHuonojaKortteja;
+
+    if (!omaPakka.includes("kulta")) {
+      const voittaja = pelaaja ? "Pelaaja 1" : "Pelaaja 2";
+      nostaNappi.disabled = true;
+      jaaNappi.disabled = true;
+      pelinakyma.lopetusNakyma(voittaja);
     }
   });
 
-    nostaNappi.addEventListener("click", () => {
-        var omaPakka = pelaaja ? pelaaja1Pakka : pelaaja2Pakka;
+  jaaNappi.addEventListener("click", () => {
+    if (vuoroVaihtumassa || kasi.length === 0) return;
 
-        var nostettuKortti = omaPakka[Math.floor(Math.random() * omaPakka.length)];
+    const pelaaja = vuorossa;
+    const omaPankki = pelaaja ? pelaaja1Pankki : pelaaja2Pankki;
+    const kaverinPakka = pelaaja ? pelaaja2Pakka : pelaaja1Pakka;
 
-        pelinakyma.toimintaNakyma(nostettuKortti);
-        
-        if (huonotKortit.includes(nostettuKortti) && kasi.includes(nostettuKortti)) {
-            /* Pelaaja nosti toisen huonon kortin */
-            console.log("Nostit toisen huonon kortin!");
-            
-            kasi = [];
-            if (pelaaja) {
-                pelaaja1Pakka = [...alkPerPakka];
-            } else {
-                pelaaja2Pakka = [...alkPerPakka];
-            }
+    omaPankki.push(...kasi.filter((kortti) => kortti === "kulta"));
+    kaverinPakka.push(...kasi.filter((kortti) => kortti !== "kulta"));
+    kasi = [];
+    alkPerPakka = null;
 
-            pelinakyma.tulostaPakka(pelaaja);
-            pelinakyma.tulostaKasi();
-            vuorossa = !pelaaja;
-            pelinakyma.vuoroNakyma(!pelaaja);
-        } else  {
-            /* Pelaaja nosti kullan tai ensimmäisen huonon kortin */
-            kasi.push(nostettuKortti);
-            omaPakka.splice(omaPakka.indexOf(nostettuKortti), 1);
-
-            pelinakyma.tulostaKasi();
-            pelinakyma.tulostaPakka(pelaaja);
-
-            // Tarkistetaan, onko kädessä yhtään huonoa korttia
-            const onkoHuonojaKortteja = kasi.some(kortti => huonotKortit.includes(kortti));
-            jaaNappi.disabled = !onkoHuonojaKortteja;
-
-        } if (!omaPakka.includes("kulta")) {
-            let voittaja;
-        
-            if (pelaaja) {
-                 voittaja = "Pelaaja 1";
-            } else {
-                voittaja = "Pelaaja 2";
-            } 
-                pelinakyma.lopetusNakyma(voittaja);
-        }
-    })
-
-    jaaNappi.addEventListener("click", () => {
-        var omaPankki = pelaaja ? pelaaja1Pankki : pelaaja2Pankki;
-        var kaverinPakka = pelaaja ? pelaaja2Pakka : pelaaja1Pakka;
-
-        /* Lisää kullat omaan pankkiin ja huonot kaverin pakkaan */
-        omaPankki.push(...kasi.filter(kortti => kortti === "kulta"));
-        kaverinPakka.push(...kasi.filter(kortti => kortti !== "kulta"));
-        kasi = [];
-
-        pelinakyma.tulostaKasi();
-        pelinakyma.tulostaPakka(!pelaaja);
-        pelinakyma.tulostaPankki(pelaaja);
-        vuorossa = !pelaaja;
-        pelinakyma.vuoroNakyma(!pelaaja);
-
-            /* Tarkistetaan, onko kädessä yhtään huonoa korttia */
-        const huonotKortit = kasi.filter(kortti => kortti !== "kulta");
-
-        /* Jos huonoja kortteja ei ole yhtään, deaktivoidaan Jää-nappi */
-        if (huonotKortit.length === 0) {
-            jaaNappi.disabled = true;
-       }
-    })
-
-    if (typeof nostettuKortti === "undefined") {
-        pelinakyma.toimintaNakyma(null);
-        return;
-    }
+    pelinakyma.tulostaKasi();
+    pelinakyma.tulostaPakka(!pelaaja);
+    pelinakyma.tulostaPankki(pelaaja);
+    vaihdaVuoro(!pelaaja);
+  });
 }
+
+
 
 export function lopetusMekaniikat() {
     const uusiPeliNappi = document.getElementById("uusi-peli-nappi");
